@@ -12,10 +12,13 @@
 ## Screens
 | Screen | Contents |
 |---|---|
-| Today | Hero (date, week, day x/84, progress, streak) → Morning · home (warm-up list, push-ups) → Gym (exercise rows, core rows, 10-min walk, stretches) → Evening (45-min treadmill) → Skip / Mark done |
+| Today | Hero (date, week, day x/84, morning time estimate, progress, streak) → Morning · home (yoga + meditation, warm-up + physio list, push-ups) → Gym (estimated minutes, exercise rows, core rows, stretches) → Evening (45-min treadmill) → Skip / Mark done |
 | Plan | 12-week strip → week card (phase, sets × reps, evening setting, Plan week, Restart week) → 7 day rows |
 | Progress | % of 84 + status bar → streak, best, walk hours → strength per body part → body weight → 84-day grid |
 | Sheets | Check-in (gym / home / skipped / pause), Pause (sick / travel / other), Plan week (gym / home / pause per day), Target edit, Settings (restart week, reset journey, backup) |
+
+## Time budget
+Morning ≤ 2 h = 20 (yoga + meditation) + 15 (warm-up, push-ups) + 10 (to the gym) + gym + 5 (stretches) + 7 (walk home). Gym estimate = Σ sets × (2.5 min big lift / 1.75 min other) + 1 min per exercise + 6 min core. Range: about 1 h 32 min (week 1) to 1 h 52 min (week 7 push).
 
 ## Rules
 - **Re-balancing:** within each 7-day block, skipped, home or paused days make the remaining gym days cover Leg, Push and Pull. Never two sessions in a day, and never the same session two days running when it can be avoided.

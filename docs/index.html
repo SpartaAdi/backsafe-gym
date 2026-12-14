@@ -659,7 +659,7 @@ function partDone(k,id,p){var d=day(k),chk=d.chk||{};p=p||planFor(k);
  if(id==='warm')return !!chk.warm||cnt((d.core||{}).pushup)>=pushRx().sets;
  if(id==='main'){var tot=0,dn=0;if(p.home)HOME[p.type].forEach(function(x){tot+=x[3];dn+=Math.min(x[3],cnt((d.hx||{})[x[0]]));});else p.ex.forEach(function(e){var r=rxOf(e,p.w);if(/optional/.test(nameOf(e)))return;tot+=r.sets;dn+=Math.min(r.sets,cnt(((d.ex||{})[e.id]||{}).sets));});return tot>0&&dn/tot>=0.5;}
  if(id==='core'){var t2=0,d2=0;p.core.forEach(function(c){t2+=c[2];d2+=Math.min(c[2],cnt((d.core||{})[c[0]]));});return d2/t2>=0.5;}
- if(id==='cool')return !!chk.cool||!!chk.mwalk;
+ if(id==='cool')return !!chk.cool;
  if(id==='eve')return !!chk.eve;return false;}
 var PARTS=[['warm','warm-up'],['main','weights'],['core','core'],['cool','cool-down'],['eve','evening walk']];
 function missedParts(k){var d=day(k);if(!(d.s==='done'||d.s==='home')||!hasTicks(d))return [];var p=planFor(k),t=today();
@@ -682,7 +682,10 @@ function stats(){var c={done:0,part:0,home:0,skip:0,unlogged:0,rest:0},st=[],t=t
  c.st=st;c.cur=cur;c.best=best;c.all=c.done+c.part+c.home;c.pct=Math.round(c.all/PROGRAM_DAYS*100);c.missed=c.skip+c.unlogged;c.paused=paused;return c;}
 function lastW(id,before){var ks=Object.keys(S.days).filter(function(k){return k<before;}).sort().reverse();for(var i=0;i<ks.length;i++){var l=(S.days[ks[i]].ex||{})[id];if(l&&l.w!==undefined&&l.w!=='')return l.w;}return null;}
 function exLogs(id){var out=[];Object.keys(S.days).sort().forEach(function(k){var l=(S.days[k].ex||{})[id];if(l){var w=num(l.w);if(w>0&&cnt(l.sets))out.push(w);}});return out;}
-function walkMin(){var m=0;Object.keys(S.days).forEach(function(k){var c=S.days[k].chk||{};if(idxOf(k)<0)return;if(c.eve)m+=45;if(c.mwalk)m+=10;});return m;}
+function gymMin(p){var m=0;p.ex.forEach(function(e){var r=rxOf(e,p.w);if(/optional/.test(nameOf(e)))return;m+=r.sets*(e.big?2.5:1.75)+1;});return Math.round(m+6);}
+function morningMin(p){return 20+15+10+gymMin(p)+5+7;}
+function hm(m){return Math.floor(m/60)+' h '+pad(m%60)+' min';}
+function walkMin(){var m=0;Object.keys(S.days).forEach(function(k){var c=S.days[k].chk||{};if(idxOf(k)<0)return;if(c.eve)m+=45;});return m;}
 
 /* ================= UI ================= */
 var ui={tab:'today',dayKey:null,wk:null,open:{},ci:null,pick:null,confirm:''};
@@ -693,6 +696,7 @@ function hero(p,st,fromPlan){var k=p.k,i=idxOf(k),s=statusOf(k),isR=p.type==='R'
  var h='<section class="hero2"><div class="h2-top"><span>'+esc(fmt(k,{weekday:'short',day:'numeric',month:'short'}))+'</span><span>Week '+(p.wk+1)+' · Day '+(i+1)+'/84</span></div>';
  h+='<div class="h2-title"><h1>'+esc(title)+'</h1>'+(isDone(s)||s==='skip'?pill(s):'')+'</div>';
  if(tag)h+='<p class="h2-sub">'+esc(tag)+(p.moved?' · moved from '+esc(SESS[p.moved].toLowerCase()):'')+(p.makeup?' · make-up':'')+'</p>';
+ if(!isR&&!p.home)h+='<p class="h2-sub">Morning '+hm(morningMin(p))+' · evening walk 45 min</p>';
  if(!fromPlan)h+='<div class="h2-bar"><span class="track"><b style="width:'+Math.max(2,st.pct)+'%"></b></span><span class="num">'+st.pct+'%</span><span class="num">'+st.cur+' day streak</span></div>';
  return h+'</section>';}
 function blockHead(title,meta){return '<div class="bh"><b>'+esc(title)+'</b><span>'+esc(meta)+'</span></div>';}
@@ -729,9 +733,9 @@ function viewDay(k,fromPlan){
  var p=planFor(k),d=day(k);
  h+=hero(p,st,fromPlan);if(!fromPlan)h+=banners(k);
  if(p.type==='R')return h+'<div class="block">'+blockHead('Rest','Any time')+listRow(k,'rest','Walk + stretches','30 min',REST,(d.chk||{}).rest)+'</div>'+makeupOffer(k);
- h+='<div class="block">'+blockHead('Morning · home','~15 min')+listRow(k,'warm','Warm-up','9 drills',WARM,(d.chk||{}).warm)+pushRow(k)+'</div>';
+ h+='<div class="block">'+blockHead('Morning · home','35 min')+simpleRow(k,'med','Yoga + meditation','20 min · 10 + 10')+listRow(k,'warm','Warm-up + physio stretches','9 drills · 10 min',WARM,(d.chk||{}).warm)+pushRow(k)+'</div>';
  if(p.home){h+='<div class="block">'+blockHead('Home workout','~25 min')+HOME[p.type].map(function(x){return homeRow(k,x);}).join('')+'<div class="bsub">Core</div>'+p.core.map(function(c){return coreRow(k,c);}).join('')+'</div>';}
- else{h+='<div class="block">'+blockHead('Gym','~45 min · rest 60–90 s')+p.ex.map(function(e){return exRow(k,e,p);}).join('')+'<div class="bsub">Core</div>'+p.core.map(function(c){return coreRow(k,c);}).join('')+'<div class="bsub">Cool-down</div>'+simpleRow(k,'mwalk','Easy treadmill walk','10 min · flat, 4.5–5 km/h')+listRow(k,'cool','Stretches','4 stretches',STRETCH,(d.chk||{}).cool)+'</div>';}
+ else{h+='<div class="block">'+blockHead('Gym','~'+gymMin(p)+' min')+'<p class="bp2 muted" style="padding-top:0">Rest 90 s on big lifts, 60 s on the rest</p>'+p.ex.map(function(e){return exRow(k,e,p);}).join('')+'<div class="bsub">Core</div>'+p.core.map(function(c){return coreRow(k,c);}).join('')+'<div class="bsub">Finish</div>'+listRow(k,'cool','Stretches','5 min · gym or home',STRETCH,(d.chk||{}).cool)+'</div>';}
  h+='<div class="block">'+blockHead('Evening',p.home?'45 min':'~6 pm · 45 min')+simpleRow(k,'eve',p.home?'Brisk walk':'Treadmill',p.home?'45 min · outside, about 5.5 km/h':'45 min · '+EVENING[p.w])+'</div>';
  if(p.makeup)h+='<button class="linkbtn" data-act="unmakeup" data-k="'+k+'">Cancel make-up</button>';
  else if(k>=t&&!d.s)h+='<div class="row" style="justify-content:center;gap:16px"><button class="linkbtn" data-act="mode" data-k="'+k+'" data-v="'+(p.home?'gym':'home')+'">'+(p.home?'Back to gym':'Do it at home')+'</button><button class="linkbtn" data-act="pausesheet" data-k="'+k+'">Pause day</button></div>';
@@ -834,7 +838,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
   editDay(k,function(d){if(a==='set'){d.ex=d.ex||{};var l=d.ex[b.dataset.ex]=d.ex[b.dataset.ex]||{};l.sets=(l.sets||[]).slice();while(l.sets.length<n)l.sets.push(false);l.sets[i]=on;
     if(on&&l.w===undefined){var inp=document.getElementById('w-'+k+'-'+b.dataset.ex);if(inp&&num(inp.placeholder)!==null)l.w=String(num(inp.placeholder));}}
    else{var bag=a==='cset'?'core':'hx',key=a==='cset'?b.dataset.c:b.dataset.h;d[bag]=d[bag]||{};var c=(d[bag][key]||[]).slice();while(c.length<n)c.push(false);c[i]=on;d[bag][key]=c;}},true);
-  render(false);if(on)startTimer(a==='set'?90:(+b.dataset.r||45),'Rest');break;}
+  render(false);if(on){var exo=a==='set'?EX.filter(function(x){return x.id===b.dataset.ex;})[0]:null;startTimer(a==='set'?(exo&&exo.big?90:60):(+b.dataset.r||45),'Rest');}break;}
  case 'step':{var inp2=document.getElementById('w-'+k+'-'+b.dataset.ex),base=num(inp2.value||inp2.placeholder)||0,nv=Math.max(0,Math.round((base+parseFloat(b.dataset.d))*100)/100);
   editDay(k,function(d){d.ex=d.ex||{};d.ex[b.dataset.ex]=d.ex[b.dataset.ex]||{};d.ex[b.dataset.ex].w=String(nv);},true);inp2.value=nv;break;}
  case 'chk':editDay(k,function(d){d.chk=d.chk||{};d.chk[b.dataset.c]=!d.chk[b.dataset.c];},b.dataset.c!=='rest'&&b.dataset.c!=='eve');render(false);break;

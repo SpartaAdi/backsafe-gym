@@ -21,6 +21,7 @@ A personal phone web app for one person's 84-day gym program. Live at https://sp
 ## Product rules the user has set (don't undo without asking)
 - Lean: exercise name + sets × reps + weight only. No how-to text, machine names, pain checks, guide tab, intake or habits, waist or seat fields.
 - Single linear view per day; nothing important hidden in tabs.
-- Morning: warm-up + incline push-ups at home. Gym: weights → core → 10-min easy walk + stretches. Evening: 45-min treadmill.
+- Morning is capped at 2 hours: yoga + meditation (20 min) and warm-up + physio stretches + push-ups (15 min) at home, then 10 min to the gym, then weights → core → stretches (5 min), then a 7-min walk home. No morning treadmill. Evening: 45-min treadmill.
+- Rest is 90 s on the big lifts and 60 s on the rest, which keeps the morning under 2 h in every week (estimate shown in the app).
 - 2 sets in weeks 1–2, then the program's sets.
 - Sick or travel days are paused: they don't count and the end date moves out.
