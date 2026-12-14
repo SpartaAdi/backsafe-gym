@@ -20,6 +20,13 @@
 ## Time budget
 Morning ≤ 2 h = 20 (yoga + meditation) + 15 (warm-up, push-ups) + 10 (to the gym) + gym + 5 (stretches) + 7 (walk home). Gym estimate = Σ sets × (2.5 min big lift / 1.75 min other) + 1 min per exercise + 6 min core. Range: about 1 h 32 min (week 1) to 1 h 52 min (week 7 push).
 
+## Session length (Gym block)
+- **Short** (~26 min): 4 key lifts, 2 sets. Leg: squat, leg extension, leg curl, hip abductor. Push: chest press, shoulder press, face pull, triceps pushdown. Pull: pulldown, row, rear delt fly, biceps curl.
+- **Normal**: the plan.
+- **Long** (+4–6 min): the plan plus hip adductor (leg), assisted dip (push) or assisted chin-up (pull). Assisted machines log assist kg; less assist is harder.
+- The choice is remembered and pinned to a day once training on it starts.
+- **Felt easy:** after the last set, one tap. Next session the weight starts one step up (+2.5 kg upper body, +5 kg legs; for assist, one step less assist).
+
 ## Rules
 - **Re-balancing:** within each 7-day block, skipped, home or paused days make the remaining gym days cover Leg, Push and Pull. Never two sessions in a day, and never the same session two days running when it can be avoided.
 - **Partly done:** derived from ticks. A day marked done with some parts unticked shows as Partly, and the next day shows one line of advice. A day with no ticks counts as fully done.

@@ -31,6 +31,7 @@
 - Tick: 44px target, 28px circle.
 - Stepper: −  value kg  +, in 2.5 kg steps.
 - Pills: status only (Done, Partly, Home, Skipped, Paused, Today).
+- Length picker: 3 equal buttons (label + minutes) under the Gym header; the selected one has an accent border.
 - Sheets: bottom sheets for check-in, pause, plan week, targets and settings.
 
 ## Motion
